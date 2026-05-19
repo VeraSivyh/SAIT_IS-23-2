@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фильм — КиноМнение</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="movie">
+
+    <!-- HEADER -->
+    <div id="header">
+        <div id="header-logo">
+            <img src="/static/cat.jpg" alt="Кот в кино">
+        </div>
+        <div>
+            <div id="site-title">КиноМнение</div>
+            <div id="site-subtitle">Рецензии и оценки фильмов от реальных зрителей</div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <div id="nav"></div>
+
+    <!-- CONTENT -->
+    <div id="wrapper">
+        <div id="movie-content">
+
+            <p style="font-size:12px; margin-bottom:10px;">
+                <a href="/">← Главная</a>
+            </p>
+
+            <!-- Movie Header -->
+            <div id="movie-header">
+                <div id="movie-poster-wrap">
+                    <!-- poster inserted by JS -->
+                </div>
+                <div id="movie-meta">
+                    <h1 id="movie-title">Загрузка...</h1>
+                    <div class="year" id="movie-year"></div>
+                    <div class="description" id="movie-description"></div>
+
+                    <!-- Rating block -->
+                    <div id="rating-block">
+                        <div class="rating-label">Оценить фильм:</div>
+                        <div id="stars"></div>
+                        <div id="rating-info"></div>
+                        <div id="user-rating-info"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review form -->
+            <div class="box">
+                <div class="box-title">✍ Написать рецензию</div>
+                <div class="box-body">
+                    <div id="review-form-block" style="display:none;">
+                        <textarea id="review-text" placeholder="Поделитесь своим мнением о фильме..."></textarea>
+                        <br>
+                        <div id="review-msg"></div>
+                        <button class="btn" id="review-submit-btn" style="margin-top:6px;">Опубликовать</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews list -->
+            <div class="box">
+                <div class="box-title">💬 Рецензии зрителей</div>
+                <div class="box-body">
+                    <div id="reviews-list">
+                        <p class="loading">Загрузка рецензий...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+        &copy; 2024 КиноМнение. Все права защищены.
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

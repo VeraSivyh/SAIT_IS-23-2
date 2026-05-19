@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль пользователя — КиноМнение</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        #profile-wrap { display:flex; gap:16px; align-items:flex-start; margin-bottom:14px; }
+        #avatar-block { flex-shrink:0; }
+        #avatar-img { width:130px; height:130px; object-fit:cover; border:3px solid #8fbc8f; border-radius:4px; background:#ddd; display:block; }
+        #avatar-placeholder { width:130px; height:130px; background:#ddd; border:3px solid #8fbc8f; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:48px; }
+        #profile-info { flex:1; }
+        #profile-name { font-size:24px; font-weight:bold; font-family:'Times New Roman',serif; margin-bottom:8px; }
+        .profile-field { font-size:13px; margin-bottom:4px; color:#000; }
+        .profile-field span { color:#555; }
+        #bio-genres-wrap { display:flex; gap:14px; margin-bottom:14px; }
+        #bio-block { flex:1; }
+        #genres-block { width:200px; flex-shrink:0; }
+        .genre-tag { display:inline-block; background:#e8f5e8; border:1px solid #8fbc8f; padding:2px 8px; font-size:12px; margin:2px; color:#000; }
+    </style>
+</head>
+<body data-page="user">
+    <div id="header">
+        <div id="header-logo"><img src="/static/cat.jpg" alt="Кот в кино"></div>
+        <div><div id="site-title">КиноМнение</div><div id="site-subtitle">Рецензии и оценки фильмов</div></div>
+    </div>
+    <div id="nav"></div>
+    <div id="wrapper">
+        <div style="max-width:700px; margin:16px auto;">
+            <p style="font-size:12px; margin-bottom:10px;"><a href="/">← Главная</a></p>
+
+            <div class="box">
+                <div class="box-title" id="user-box-title">👤 Профиль пользователя</div>
+                <div class="box-body">
+                    <div id="profile-wrap">
+                        <div id="avatar-block">
+                            <div id="avatar-placeholder">🎬</div>
+                        </div>
+                        <div id="profile-info">
+                            <div id="profile-name">...</div>
+                            <div class="profile-field">👤 Пол: <span id="pf-gender">—</span></div>
+                            <div class="profile-field">🎂 Дата рождения: <span id="pf-birthdate">—</span></div>
+                        </div>
+                    </div>
+                    <div id="bio-genres-wrap">
+                        <div id="bio-block">
+                            <div class="box-title" style="margin-bottom:6px;">📝 О себе</div>
+                            <div id="pf-bio" style="font-size:13px; color:#333; min-height:30px; line-height:1.5;">—</div>
+                        </div>
+                        <div id="genres-block">
+                            <div class="box-title" style="margin-bottom:6px;">🎭 Любимые жанры</div>
+                            <div id="pf-fav-genres"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <div class="box-title" id="reviews-box-title">📝 Рецензии пользователя</div>
+                <div class="box-body">
+                    <div id="profile-reviews-list"><p class="loading">Загрузка...</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="footer">&copy; 2024 КиноМнение.</div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

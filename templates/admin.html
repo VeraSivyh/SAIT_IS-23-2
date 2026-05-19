@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель — КиноМнение</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .genre-multi { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+        .genre-multi label { display:flex; align-items:center; gap:3px; font-size:13px; cursor:pointer; }
+    </style>
+</head>
+<body data-page="admin">
+    <div id="header">
+        <div id="header-logo"><img src="/static/cat.jpg" alt="Кот в кино"></div>
+        <div><div id="site-title">КиноМнение</div><div id="site-subtitle">Рецензии и оценки фильмов</div></div>
+    </div>
+    <div id="nav"></div>
+    <div id="wrapper">
+        <div id="admin-content">
+            <div class="page-title">🔧 Панель администратора</div>
+            <div class="box">
+                <div class="box-title">➕ Добавить новый фильм</div>
+                <div class="box-body">
+                    <div id="add-movie-msg"></div>
+                    <table class="form-table">
+                        <tr><td>Название *:</td><td><input type="text" id="f-title" placeholder="Название фильма"></td></tr>
+                        <tr><td>Год выпуска:</td><td><input type="number" id="f-year" placeholder="например, 2023" min="1888" max="2099"></td></tr>
+                        <tr><td style="vertical-align:top; padding-top:8px;">Жанры:</td>
+                            <td><div class="genre-multi" id="f-genre-list"></div></td></tr>
+                        <tr><td>Описание:</td>
+                            <td><textarea id="f-desc" placeholder="Краткое описание..." style="width:100%;height:70px;border:1px solid #8fbc8f;padding:4px;font-family:Arial,sans-serif;font-size:13px;color:#000;"></textarea></td></tr>
+                        <tr><td>URL постера:</td><td><input type="url" id="f-poster" placeholder="https://..."></td></tr>
+                        <tr><td></td><td><button class="btn" id="add-movie-btn">Добавить фильм</button></td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-title">🎬 Список фильмов</div>
+                <div class="box-body" style="padding:0;">
+                    <table class="admin-table">
+                        <thead><tr>
+                            <th style="width:40px;">ID</th>
+                            <th>Название</th>
+                            <th style="width:60px;">Год</th>
+                            <th style="width:160px;">Действия</th>
+                        </tr></thead>
+                        <tbody id="admin-movies-tbody">
+                            <tr><td colspan="4" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit modal -->
+    <div id="edit-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+         background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:#fff; border:2px solid #8fbc8f; padding:20px; width:520px; max-width:95%; max-height:90vh; overflow-y:auto;">
+            <div style="font-weight:bold; font-size:16px; margin-bottom:12px; font-family:'Times New Roman',serif;">✏️ Редактировать фильм</div>
+            <div id="edit-msg"></div>
+            <input type="hidden" id="edit-id">
+            <table class="form-table" style="max-width:100%;">
+                <tr><td>Название *:</td><td><input type="text" id="edit-title"></td></tr>
+                <tr><td>Год выпуска:</td><td><input type="number" id="edit-year" min="1888" max="2099"></td></tr>
+                <tr><td style="vertical-align:top; padding-top:8px;">Жанры:</td>
+                    <td><div class="genre-multi" id="edit-genre-list"></div></td></tr>
+                <tr><td>Описание:</td>
+                    <td><textarea id="edit-desc" style="width:100%;height:80px;border:1px solid #8fbc8f;padding:4px;font-family:Arial,sans-serif;font-size:13px;color:#000;resize:vertical;"></textarea></td></tr>
+                <tr><td>URL постера:</td><td><input type="url" id="edit-poster" placeholder="https://..."></td></tr>
+                <tr><td></td><td>
+                    <button class="btn" id="edit-save-btn">Сохранить</button>
+                    &nbsp;
+                    <button class="btn btn-danger" id="edit-cancel-btn">Отмена</button>
+                </td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="footer">&copy; 2024 КиноМнение.</div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

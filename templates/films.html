@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фильмы — КиноМнение</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="films">
+
+    <div id="header">
+        <div id="header-logo"><img src="/static/cat.jpg" alt="Кот в кино"></div>
+        <div>
+            <div id="site-title">КиноМнение</div>
+            <div id="site-subtitle">Рецензии и оценки фильмов от реальных зрителей</div>
+        </div>
+    </div>
+
+    <div id="nav"></div>
+
+    <div id="wrapper">
+        <div class="page-title">🎬 Все фильмы</div>
+
+        <!-- Search -->
+        <div class="box">
+            <div class="box-title">🔍 Поиск фильмов</div>
+            <div class="box-body">
+                <table style="width:100%;"><tr>
+                    <td>
+                        <input type="text" id="search-input" placeholder="Введите название фильма..."
+                            style="width:100%; padding:5px 8px; border:1px solid #8fbc8f;
+                                   font-family:Arial,sans-serif; font-size:14px; color:#000;">
+                    </td>
+                    <td style="width:110px; padding-left:8px;">
+                        <button class="btn" id="search-btn" style="width:100%;">Найти</button>
+                    </td>
+                    <td style="width:100px; padding-left:6px;">
+                        <button class="btn" id="reset-btn" style="width:100%;">Сбросить</button>
+                    </td>
+                </tr></table>
+                <div id="search-stats" style="font-size:12px; color:#555; margin-top:6px;"></div>
+            </div>
+        </div>
+
+        <!-- Sort bar -->
+        <div style="font-size:12px; margin-bottom:8px; color:#333;">
+            Сортировка:
+            <a href="#" class="sort-link" data-sort="rating" style="margin-left:6px; font-weight:bold;">По рейтингу</a> |
+            <a href="#" class="sort-link" data-sort="az">А–Я</a>
+        </div>
+
+        <!-- Two-column layout: genre sidebar + films -->
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+
+            <!-- Genre sidebar -->
+            <div style="width:160px; flex-shrink:0;">
+                <div class="box">
+                    <div class="box-title">🎭 Жанры</div>
+                    <div class="box-body" style="padding:6px;">
+                        <div id="genre-sidebar">
+                            <p class="loading" style="font-size:12px;">Загрузка...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Films list -->
+            <div style="flex:1; min-width:0;">
+                <div class="box">
+                    <div class="box-title" id="films-box-title">Список фильмов</div>
+                    <div class="box-body">
+                        <div id="films-list">
+                            <p class="loading">Загрузка...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer">&copy; 2024 КиноМнение. Все права защищены.</div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

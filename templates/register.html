@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — КиноМнение</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="register">
+    <div id="header">
+        <div id="header-logo"><img src="/static/cat.jpg" alt="Кот в кино"></div>
+        <div><div id="site-title">КиноМнение</div><div id="site-subtitle">Рецензии и оценки фильмов</div></div>
+    </div>
+    <div id="nav"></div>
+    <div id="wrapper">
+        <div style="max-width:420px; margin:20px auto;">
+            <div class="page-title">Регистрация</div>
+            <div class="box">
+                <div class="box-title">Создать аккаунт</div>
+                <div class="box-body">
+                    <div id="reg-msg"></div>
+                    <table class="form-table">
+                        <tr><td>Имя пользователя:</td><td><input type="text" id="reg-username" placeholder="Минимум 3 символа" autofocus></td></tr>
+                        <tr><td>Email:</td><td><input type="email" id="reg-email" placeholder="example@mail.ru"></td></tr>
+                        <tr><td>Пароль:</td><td><input type="password" id="reg-password" placeholder="Придумайте пароль"></td></tr>
+                        <tr><td>Пароль ещё раз:</td><td><input type="password" id="reg-password2" placeholder="Повторите пароль"></td></tr>
+                        <tr><td></td><td><button class="btn" id="reg-btn">Зарегистрироваться</button></td></tr>
+                    </table>
+                    <hr>
+                    <p style="font-size:12px; margin-top:8px;">Уже есть аккаунт? <a href="/login.html">Войдите</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="footer">&copy; 2024 КиноМнение.</div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

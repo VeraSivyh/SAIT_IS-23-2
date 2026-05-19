@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой профиль — КиноМнение</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        #profile-wrap { display:flex; gap:16px; align-items:flex-start; margin-bottom:14px; }
+        #avatar-block { flex-shrink:0; text-align:center; }
+        #avatar-img { width:130px; height:130px; object-fit:cover; border:3px solid #8fbc8f; border-radius:4px; background:#ddd; display:block; }
+        #avatar-placeholder { width:130px; height:130px; background:#ddd; border:3px solid #8fbc8f; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:48px; }
+        #profile-info { flex:1; }
+        #profile-name { font-size:24px; font-weight:bold; font-family:'Times New Roman',serif; margin-bottom:8px; }
+        .profile-field { font-size:13px; margin-bottom:4px; color:#000; }
+        .profile-field span { color:#555; }
+        #bio-genres-wrap { display:flex; gap:14px; margin-bottom:14px; }
+        #bio-block { flex:1; }
+        #genres-block { width:200px; flex-shrink:0; }
+        .genre-tag { display:inline-block; background:#e8f5e8; border:1px solid #8fbc8f; padding:2px 8px; font-size:12px; margin:2px; color:#000; }
+        .edit-section { border-top:1px solid #ccc; margin-top:12px; padding-top:12px; }
+        .genre-check-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+        .genre-check-list label { display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer; }
+    </style>
+</head>
+<body data-page="profile">
+    <div id="header">
+        <div id="header-logo"><img src="/static/cat.jpg" alt="Кот в кино"></div>
+        <div><div id="site-title">КиноМнение</div><div id="site-subtitle">Рецензии и оценки фильмов</div></div>
+    </div>
+    <div id="nav"></div>
+    <div id="wrapper">
+        <div style="max-width:700px; margin:16px auto;">
+
+            <div class="box">
+                <div class="box-title">👤 Мой профиль</div>
+                <div class="box-body">
+                    <!-- Верхний блок: аватарка + инфо -->
+                    <div id="profile-wrap">
+                        <div id="avatar-block">
+                            <div id="avatar-placeholder">🎬</div>
+                            <div style="margin-top:8px;">
+                                <label class="btn" style="cursor:pointer; display:inline-block; padding:4px 10px; font-size:12px;">
+                                    📷 Сменить фото
+                                    <input type="file" id="avatar-input" accept="image/*" style="display:none;">
+                                </label>
+                            </div>
+                            <div id="avatar-msg" style="font-size:11px; margin-top:4px;"></div>
+                        </div>
+                        <div id="profile-info">
+                            <div id="profile-name">...</div>
+                            <div class="profile-field">👤 Пол: <span id="pf-gender">—</span></div>
+                            <div class="profile-field">🎂 Дата рождения: <span id="pf-birthdate">—</span></div>
+                            <div class="profile-field">✉️ Email: <span id="pf-email">—</span></div>
+                            <div id="name-msg-outer" style="margin-top:6px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Био + жанры -->
+                    <div id="bio-genres-wrap">
+                        <div id="bio-block">
+                            <div class="box-title" style="margin-bottom:6px;">📝 О себе</div>
+                            <div id="pf-bio" style="font-size:13px; color:#333; min-height:40px; line-height:1.5;">—</div>
+                        </div>
+                        <div id="genres-block">
+                            <div class="box-title" style="margin-bottom:6px;">🎭 Любимые жанры</div>
+                            <div id="pf-fav-genres"></div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка редактировать -->
+                    <button class="btn" id="edit-profile-btn">✏️ Редактировать профиль</button>
+
+                    <!-- Форма редактирования -->
+                    <div id="edit-profile-block" class="edit-section" style="display:none;">
+                        <div id="edit-profile-msg"></div>
+                        <table class="form-table" style="max-width:100%;">
+                            <tr><td>Отображаемое имя:</td>
+                                <td><input type="text" id="ep-name" style="width:100%;"></td></tr>
+                            <tr><td>Пол:</td>
+                                <td><select id="ep-gender" style="width:100%; padding:4px; border:1px solid #8fbc8f; font-size:13px; color:#000;">
+                                    <option value="">— не указан —</option>
+                                    <option value="Мужской">Мужской</option>
+                                    <option value="Женский">Женский</option>
+                                    <option value="Другой">Другой</option>
+                                </select></td></tr>
+                            <tr><td>Дата рождения:</td>
+                                <td><input type="date" id="ep-birthdate" style="width:100%; padding:4px; border:1px solid #8fbc8f; font-size:13px; color:#000;"></td></tr>
+                            <tr><td>Email:</td>
+                                <td><input type="email" id="ep-email" style="width:100%;"></td></tr>
+                            <tr><td style="vertical-align:top; padding-top:8px;">О себе:</td>
+                                <td><textarea id="ep-bio" maxlength="300"
+                                    style="width:100%;height:80px;border:1px solid #8fbc8f;padding:5px;font-family:Arial,sans-serif;font-size:13px;color:#000;resize:vertical;"></textarea>
+                                    <div style="font-size:11px; color:#777;"><span id="bio-counter">0</span>/300 символов</div>
+                                </td></tr>
+                            <tr><td style="vertical-align:top; padding-top:8px;">Любимые жанры:</td>
+                                <td><div class="genre-check-list" id="ep-genres-list"></div></td></tr>
+                            <tr><td></td>
+                                <td>
+                                    <button class="btn" id="save-profile-btn">Сохранить</button>
+                                    &nbsp;
+                                    <button class="btn btn-danger" id="cancel-profile-btn">Отмена</button>
+                                </td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Рецензии -->
+            <div class="box">
+                <div class="box-title" style="text-align:center;">📝 Мои рецензии</div>
+                <div class="box-body">
+                    <div id="profile-reviews-list"><p class="loading">Загрузка...</p></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="footer">&copy; 2024 КиноМнение.</div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

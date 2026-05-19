@@ -1,0 +1,11 @@
+services:
+  kinomnenie:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # База данных сохраняется между перезапусками
+      - ./database.db:/app/database.db
+      # Аватарки пользователей сохраняются между перезапусками
+      - ./static/avatars:/app/static/avatars
+    restart: unless-stopped

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиноМнение — Рецензии на фильмы</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="index">
+
+    <!-- HEADER -->
+    <div id="header">
+        <div id="header-logo">
+            <!-- Сюда вставьте картинку котика: <img src="/static/cat.jpg" alt="кот"> -->
+            <img src="/static/cat.jpg" alt="Кот в кино">
+        </div>
+        <div>
+            <div id="site-title">КиноМнение</div>
+            <div id="site-subtitle">Рецензии и оценки фильмов от реальных зрителей</div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <div id="nav">
+        <!-- заполняется JavaScript -->
+    </div>
+
+    <!-- CONTENT -->
+    <div id="wrapper">
+        <div id="content-area">
+
+            <!-- MAIN COLUMN -->
+            <div id="main-col">
+                <div class="box">
+                    <div class="box-title">📽 Последние добавленные фильмы</div>
+                    <div class="box-body">
+                        <div id="movies-list">
+                            <p class="loading">Загрузка...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div id="sidebar">
+                <div class="box">
+                    <div class="box-title">📝 Недавние рецензии</div>
+                    <div class="box-body">
+                        <div id="recent-reviews">
+                            <p class="loading">Загрузка...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="box-title">ℹ О сайте</div>
+                    <div class="box-body" style="font-size:12px; line-height:1.6;">
+                        <strong>КиноМнение</strong> — место, где обычные зрители
+                        делятся впечатлениями о фильмах.<br><br>
+                        Регистрируйтесь и пишите рецензии!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer">
+        &copy; 2024 КиноМнение. Все права защищены. Сделано с ❤ для любителей кино.
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
